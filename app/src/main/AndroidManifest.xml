@@ -37,7 +37,7 @@
           This service shows a persistent, truthful notification whenever it is running
           ("Location Logger is active and reporting to Telegram"). Android requires this
           for any app using background location, and it is kept visible by design: the
-          whole point is that you, the phone's owner, can see and control this app --
+          whole point is that you, the phone's owner, can see and control this app;
           it is never hidden from the device's own user.
         -->
         <service
