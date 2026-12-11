@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res/auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Location Logger"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reports this phone's location to linked Telegram chats."
+            android:textColor="#666666"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ===================== Always-visible status (read-only) ===================== -->
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Status"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/textStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Loading…"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <Button
+            android:id="@+id/buttonUnlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔒 Unlock settings (fingerprint required)"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ===================== Settings panel: hidden until biometric auth succeeds ===================== -->
+
+        <LinearLayout
+            android:id="@+id/panelSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#DDDDDD"
+                android:layout_marginBottom="20dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Telegram Bot Token"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/editBotToken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="123456789:AAExampleToken"
+                android:inputType="text"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/buttonSaveToken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Save token"
+                android:layout_marginBottom="20dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Link a Telegram chat"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="In Telegram, open the bot and send:"
+                android:textColor="#666666"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+            <TextView
+                android:id="@+id/textLinkCommand"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="/link 000000"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:fontFamily="monospace"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Do this from your own phone first, then share the same code (and bot username) with your parent so their Telegram can send /link too. Each person who sends the correct code becomes a recipient."
+                android:textColor="#666666"
+                android:textSize="12sp"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/buttonRegenerateCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Generate a new code (invalidates the old one)"
+                android:layout_marginBottom="20dp" />
+
+            <Button
+                android:id="@+id/buttonStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start location logging"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/buttonStop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Stop location logging"
+                android:layout_marginBottom="20dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="While running, a persistent notification stays visible (required by Android for background location). Any linked chat can send /unlink at any time to stop receiving updates."
+                android:textColor="#666666"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
